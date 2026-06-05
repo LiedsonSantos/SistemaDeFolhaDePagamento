@@ -1,0 +1,177 @@
+ALGORITHM SistemaDeFolhaDePagamento
+
+VAR
+
+opcao : INTEGER
+
+END_VAR
+
+DO
+
+```
+PRINT "1 - Cadastrar colaborador"
+PRINT "2 - Listar colaboradores"
+PRINT "3 - Exibir salários"
+PRINT "4 - Sair"
+
+READ opcao
+
+SWITCH opcao
+
+    CASE 1
+
+        READ registro
+
+        IF registro < 1 THEN
+            PRINT "Registro deve ser positivo"
+
+        ELSE IF registroDuplicado THEN
+            PRINT "Registro já existe"
+
+        ELSE
+
+            READ nome
+
+            PRINT "1 - Padrão"
+            PRINT "2 - Comissionado"
+            PRINT "3 - Produção"
+
+            READ tipo
+
+            IF tipo = 2 THEN
+
+                READ vendas
+                READ percentualComissao
+
+            ELSE IF tipo = 3 THEN
+
+                READ quantidadeProduzida
+                READ valorPorPeca
+
+            ENDIF
+
+            CADASTRAR colaborador
+
+            PRINT "Colaborador cadastrado"
+
+        ENDIF
+
+    CASE 2
+
+        IF listaVazia THEN
+
+            PRINT "Nenhum colaborador cadastrado"
+
+        ELSE
+
+            FOR cada colaborador
+
+                PRINT registro
+                PRINT nome
+                PRINT tipo
+
+            ENDFOR
+
+        ENDIF
+
+    CASE 3
+
+        IF listaVazia THEN
+
+            PRINT "Nenhum colaborador cadastrado"
+
+        ELSE
+
+            FOR cada colaborador
+
+                salario <- 2000
+
+                IF tipo = 2 THEN
+
+                    salario <- salario +
+                               (vendas * percentualComissao / 100)
+
+                ELSE IF tipo = 3 THEN
+
+                    salario <- salario +
+                               (quantidadeProduzida * valorPorPeca)
+
+                ENDIF
+
+                PRINT nome
+                PRINT salario
+
+            ENDFOR
+
+        ENDIF
+
+    CASE 4
+
+        PRINT "Encerrando..."
+
+    DEFAULT
+
+        PRINT "Opção inválida"
+
+ENDSWITCH
+```
+
+WHILE opcao <> 4
+
+END_ALGORITHM
+
+________________________________________________________________________________________________
+
+ALGORITHM Colaborador
+
+VAR
+
+registro : INTEGER
+
+nome : TEXT
+
+tipo : INTEGER
+
+vendas : DOUBLE
+
+percentualComissao : DOUBLE
+
+quantidadeProduzida : INTEGER
+
+valorPorPeca : DOUBLE
+
+END_VAR
+
+CONSTRUCTOR Colaborador(registro, nome, tipo)
+
+```
+this.registro <- registro
+this.nome <- nome
+this.tipo <- tipo
+```
+
+END_CONSTRUCTOR
+
+GET registro
+
+GET nome
+
+GET tipo
+
+GET vendas
+
+SET vendas
+
+GET percentualComissao
+
+SET percentualComissao
+
+GET quantidadeProduzida
+
+SET quantidadeProduzida
+
+GET valorPorPeca
+
+SET valorPorPeca
+
+END_ALGORITHM
